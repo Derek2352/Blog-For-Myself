@@ -3,10 +3,11 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { getEntries } from '@/server/content';
 import { toAstraCard, toPostRow } from '@/server/card-items';
-import { HARBOUR_ART, SELECTED_LEAD_SLUGS } from '@/lib/editorial-art';
+import { SELECTED_LEAD_SLUGS } from '@/lib/editorial-art';
 import { byPinnedOrder } from '@/lib/sort';
 import { personSchema } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site-url';
+import Harbour from './_ui/Harbour';
 import HomeClock from './_ui/HomeClock';
 import SelectedCarousel from './_ui/SelectedCarousel';
 import PostRows from './_ui/PostRows';
@@ -41,14 +42,7 @@ export default async function HomePage() {
 
       <div className="wrap">
         <section className="astra-hero" aria-label="Introduction">
-          <img
-            className="astra-harbour"
-            src={HARBOUR_ART.image.src}
-            alt={HARBOUR_ART.alt}
-            width={HARBOUR_ART.image.width}
-            height={HARBOUR_ART.image.height}
-            fetchPriority="high"
-          />
+          <Harbour />
           <div className="astra-intro" data-ink-reserve>
             <HomeClock />
             <h1 className="astra-hero-h1">
