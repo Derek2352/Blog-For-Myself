@@ -38,8 +38,9 @@ function markTextReveals(): void {
     ...document.querySelectorAll<HTMLElement>('.prose-reflection > *, main section'),
   ].filter((el) => {
     if (el.hasAttribute('data-io-reveal') || el.hasAttribute('data-io-text')) return false;
-    // staggered grids animate their own children; the sticky jump rail must not move at all
-    if (el.closest('[data-io-stagger], .jump-rail')) return false;
+    // staggered grids animate their own children; sticky rail and primary reading sections stay immediately visible
+    if (el.closest('[data-io-stagger], .jump-rail, .astra-latest, .astra-article')) return false;
+    if (el.matches('.astra-latest, .astra-section, .astra-inner')) return false;
     const box = el.getBoundingClientRect();
     if (box.height === 0) return false;
     return box.top > fold; // strictly below the first screen

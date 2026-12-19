@@ -24,13 +24,14 @@ export const metadata: Metadata = {
 };
 
 const swatches = [
-  { name: 'ground', varName: '--color-ground', note: 'warm ivory — afternoon paper' },
-  { name: 'surface', varName: '--color-surface', note: 'cream panels and cards' },
-  { name: 'ink', varName: '--color-ink', note: 'espresso text' },
-  { name: 'muted', varName: '--color-muted', note: 'margin notes, secondary text' },
-  { name: 'line', varName: '--color-line', note: 'sand hairlines, frames, ticks' },
-  { name: 'accent', varName: '--color-accent', note: 'ledger wine — links, focus' },
-  { name: 'signal', varName: '--color-signal', note: 'photo-chemical amber — small markers' },
+  { name: 'ground', varName: '--color-ground', note: 'crisp warm paper in light, midnight harbour in dark' },
+  { name: 'surface', varName: '--color-surface', note: 'clean lifted sheets, menus, and dialogs' },
+  { name: 'hero', varName: '--color-hero', note: 'warm sunlit cream banner and editorial code ground' },
+  { name: 'ink', varName: '--color-ink', note: 'deep harbour navy text' },
+  { name: 'muted', varName: '--color-muted', note: 'slate secondary text and metadata' },
+  { name: 'line', varName: '--color-line', note: 'subtle hairlines and frames' },
+  { name: 'accent', varName: '--color-accent', note: 'harbour cobalt for links, CTAs, and active states' },
+  { name: 'signal', varName: '--color-signal', note: 'photo-chemical amber for notice markers' },
 ];
 
 export default function ColophonPage() {
@@ -91,12 +92,12 @@ export default function ColophonPage() {
           <h2 id="palette-h" className="mt-1 font-display text-heading">
             Colour, from the darkroom
           </h2>
-          <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted">
-            Rendered live from the design tokens — flip the theme toggle and this page re-grades
-            itself. Ivory paper like afternoon light, espresso ink, a wine-red librarian&apos;s
-            stamp, photo-chemical amber. Warm on purpose — and deliberately not the default
-            cream-and-terracotta or black-and-acid-green looks. The whole system — every ramp, role,
-            size, shadow and curve, with its contrast measured — is on{' '}
+          <p className="mt-3 max-w-prose text-small text-muted">
+            Rendered live from the design tokens: flip the theme toggle and this page re-grades
+            itself. Crisp warm paper (#fcfbf7), deep harbour ink (#172433), sunlit cream banner
+            cards (#f9f3e4), and cobalt blue (#205dc4) for actions, transitioning to midnight
+            harbour navy (#111a26) and sky blue (#88b9ff) in dark mode. The whole system, with live
+            contrast measurements, is on{' '}
             <Link href="/system/" prefetch={false} className="text-accent hover:underline">
               its own page
             </Link>
@@ -155,16 +156,16 @@ export default function ColophonPage() {
           </h2>
           <div className="mt-5 space-y-4">
             <div className="panel p-5">
-              <p className="rail">Instrument Serif — display, used sparingly</p>
+              <p className="rail">Newsreader Variable - editorial display serif</p>
               <p className="mt-2 font-display text-section">
                 The director’s cut of a CV, <em>with feelings kept in</em>.
               </p>
             </div>
             <div className="panel p-5">
-              <p className="rail">Inter — body, built for reading</p>
+              <p className="rail">DM Sans Variable - body and interface</p>
               <p className="mt-2 max-w-prose leading-relaxed">
-                Reflections are the heart of every entry, so the body face stays out of the way.
-                Chinese renders inline without breaking anything: 夾單, 組長, 香港 —{' '}
+                Reflections are the heart of every entry, so the body face stays clear and legible.
+                Chinese renders inline without breaking anything: 夾單, 組長, 香港,{' '}
                 <span lang="zh-Hant">粵語都得</span>.
               </p>
             </div>

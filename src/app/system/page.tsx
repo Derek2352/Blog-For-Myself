@@ -42,10 +42,10 @@ const pairList = PAIRS as unknown as [string, string, Level][];
 const ramps = RAMPS as unknown as Record<string, Record<string, Lch>>;
 
 const RAMP_NOTES: Record<string, string> = {
-  paper: 'one warm neutral, white sheet to film base',
-  wine: 'the ledger stamp — interaction',
-  amber: 'photo-chemical — notice',
-  sage: 'taxonomy — what sort of thing',
+  paper: 'crisp warm paper to midnight harbour navy',
+  cobalt: 'harbour blue for interaction and focus',
+  amber: 'photo-chemical amber for notice',
+  sage: 'taxonomy sage for tags and kinds',
 };
 
 /** A ramp step's text colour: ink on the light steps, paper on the dark ones. */
@@ -215,7 +215,7 @@ export default function SystemPage() {
           id="type-h"
           kicker="4 · type"
           title="Thirteen roles, not seventeen sizes"
-          lede="Instrument Serif for what is looked at, Inter (the optical-size build) for what is read, Plex Mono for the index rail. A role is size, leading and tracking decided together; headlines are fluid between a phone and a desktop, running text is not."
+          lede="Newsreader Variable for editorial display and headlines, DM Sans Variable for crisp interface and reading prose, and IBM Plex Mono for the archival index rail. Every role binds size, leading, and tracking together."
         >
           <ul className="grid list-none gap-5 p-0">
             {Object.entries(TYPE as Record<string, { size: string; leading: number; tracking: string; use: string }>).map(

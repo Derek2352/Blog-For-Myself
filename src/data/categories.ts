@@ -102,6 +102,7 @@ export const categories: Category[] = [
 
 /** Slugs that can never be category slugs — they collide with fixed routes. */
 export const RESERVED_SLUGS = [
+  "work",
   "entry",
   "log",
   "monthly",

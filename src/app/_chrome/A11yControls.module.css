@@ -18,7 +18,7 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: 0 16px 40px -20px rgb(30 20 10 / 0.35);
+  box-shadow: var(--elev-float);
   padding: 0.6rem;
 }
 .menu label {

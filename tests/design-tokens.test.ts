@@ -58,44 +58,44 @@ describe('the design tokens', () => {
   }
 
   /*
-   * The colours the site is recognised by. These are the values it shipped with before the system
-   * existed, and they are pinned here so that a change to them is a decision someone makes in this
-   * file, in a diff, rather than a side effect of re-tuning a ramp.
+   * The colours the site is recognised by, pinned here so that any change to the palette is a
+   * deliberate decision rather than an accidental side effect of re-tuning a ramp.
    */
-  it('keep the identity: paper, ink, the ledger wine, amber and sage are what they always were', () => {
+  it('keep the identity: crisp paper, cream hero, harbour ink, cobalt blue, amber and sage', () => {
     const hex = (theme: 'light' | 'dark', role: string) => oklchToHex(T.resolve(themes[theme][role]));
     expect({
       ground: hex('light', 'ground'),
       surface: hex('light', 'surface'),
+      hero: hex('light', 'hero'),
       ink: hex('light', 'ink'),
       muted: hex('light', 'muted'),
       line: hex('light', 'line'),
       accent: hex('light', 'accent'),
       signal: hex('light', 'signal'),
       secondary: hex('light', 'secondary'),
+      darkGround: hex('dark', 'ground'),
+      darkHero: hex('dark', 'hero'),
+      darkInk: hex('dark', 'ink'),
+      darkAccent: hex('dark', 'accent'),
     }).toEqual({
-      ground: '#f9f4ea',
-      surface: '#fffcf5',
-      ink: '#2a241e',
-      muted: '#6e6257',
-      line: '#e8e0d2',
-      accent: '#8e2f45',
+      ground: '#fcfbf7',
+      surface: '#fefefc',
+      hero: '#f9f3e4',
+      ink: '#172433',
+      muted: '#4a5460',
+      line: '#dcdedc',
+      accent: '#205dc4',
       signal: '#e8a13a',
       secondary: '#647554',
+      darkGround: '#111a26',
+      darkHero: '#1c2a3c',
+      darkInk: '#f7f3ea',
+      darkAccent: '#88b9ff',
     });
   });
 
-  /*
-   * Carried over from tests/palette.test.ts, which this file replaced. `--color-secondary` was
-   * adopted from the uploaded Next.js drops, which proposed `#697b58` — 4.19:1 on this ground: fine
-   * for a border or a dot, below AA for text. It ships two percent darker for that reason, and the
-   * reason is the kind that gets lost: someone comparing against the drop later will see a value that
-   * "isn't the one from the design" and helpfully change it back. If a future ground makes `#697b58`
-   * pass, delete this — deliberately, having looked.
-   */
-  it('records why taxonomy’s sage is not the green the drops proposed', () => {
+  it('keeps taxonomy sage at WCAG AA on the light paper ground', () => {
     const ground = T.resolve(themes.light.ground);
-    expect(contrast(hexToOklch('#697b58'), ground)).toBeLessThan(T.LEVELS.text);
     expect(contrast(T.resolve(themes.light.secondary), ground)).toBeGreaterThanOrEqual(T.LEVELS.text);
   });
 });

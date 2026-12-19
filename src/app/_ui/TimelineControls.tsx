@@ -132,10 +132,10 @@ export default function TimelineControls({ categories, total }: TimelineControls
            stated here and the digits are hidden below. */
         aria-label={count === undefined ? label : `${label}, ${count} ${count === 1 ? 'entry' : 'entries'}`}
         className={[
-          'rail inline-flex min-h-7 items-center gap-1.5 rounded-(--radius-chip) border px-2.5 py-1 transition-colors',
+          'inline-flex min-h-8 items-center gap-1.5 rounded-pill border px-3.5 py-1.5 text-small transition-colors',
           active
-            ? 'border-secondary bg-secondary text-accent-ink'
-            : 'border-line text-muted hover:border-secondary hover:text-secondary',
+            ? 'border-ink bg-ink text-ground'
+            : 'border-line text-muted hover:border-accent hover:text-accent',
         ].join(' ')}
       >
         {label}
@@ -149,8 +149,7 @@ export default function TimelineControls({ categories, total }: TimelineControls
   };
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 border-y border-line py-3">
-      {/* A group label, because a bare row of buttons does not say what pressing one does. */}
+    <div className="mt-2 flex flex-wrap items-center gap-2 border-y border-line py-3.5">
       <span className="rail mr-1 text-muted">filter</span>
       {chip(ALL, 'Everything', total)}
       {categories.map((c) => chip(c.slug, c.label, c.count))}
@@ -159,9 +158,9 @@ export default function TimelineControls({ categories, total }: TimelineControls
         data-sort
         onClick={() => setOldestFirst((v) => !v)}
         aria-pressed={oldestFirst}
-        className="rail ml-auto inline-flex min-h-7 items-center gap-1.5 rounded-(--radius-chip) border border-line px-2.5 py-1 text-muted transition-colors hover:border-secondary hover:text-secondary"
+        className="ml-auto inline-flex min-h-8 items-center gap-1.5 rounded-pill border border-line px-3.5 py-1.5 text-small text-muted transition-colors hover:border-accent hover:text-accent"
       >
-        {oldestFirst ? 'oldest first' : 'newest first'}
+        {oldestFirst ? 'Oldest first' : 'Newest first'}
         <span aria-hidden="true">{oldestFirst ? '↑' : '↓'}</span>
       </button>
     </div>

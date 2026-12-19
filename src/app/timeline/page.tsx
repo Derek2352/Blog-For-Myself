@@ -1,9 +1,5 @@
-/**
- * /timeline — every entry across all categories in one chronological reel, newest first, with year
- * markers. The one place the numbering/reel treatment runs at full strength.
- */
 import type { Metadata } from 'next';
-import PageTitle from '../_ui/PageTitle';
+import Link from 'next/link';
 import TimelineControls from '../_ui/TimelineControls';
 import { getEntries, getCodes, getCategoryIndex, type Entry } from '@/server/content';
 import TimelineItem from '../_ui/TimelineItem';
@@ -21,9 +17,6 @@ type Row = { type: 'year'; year: number } | { type: 'entry'; entry: Entry };
 export default async function TimelinePage() {
   const [entries, codes, index] = await Promise.all([getEntries(), getCodes(), getCategoryIndex()]);
 
-  /* Only the categories that actually appear on this page, with the count each one filters to —
-     offering a chip that resolves to nothing is the same fault as an empty category in the tab
-     bar, which `getNavCategories` already refuses to do. */
   const present = index
     .map((c) => ({
       slug: c.slug,
@@ -48,18 +41,24 @@ export default async function TimelinePage() {
   return (
     <>
       <PageWash hue={350} />
-      <div className="wrap py-10">
-        <header className="max-w-3xl">
+      <div className="wrap astra-inner">
+        <header>
           <p className="kicker">
             <span data-timeline-count>{entries.length}</span> of {entries.length} entries
           </p>
-          <PageTitle tail="so far.">The story,</PageTitle>
+          <h1 className="astra-page-h1 mt-2">Timeline</h1>
+          <nav className="astra-chips astra-chips-compact" aria-label="View mode">
+            <Link data-active="true" href="/timeline/" prefetch={false}>
+              By year
+            </Link>
+            <Link href="/monthly/" prefetch={false}>By month</Link>
+          </nav>
         </header>
 
         <TimelineControls categories={present} total={entries.length} />
 
         <h2 className="sr-only">All entries, newest first</h2>
-        <div className="mt-10 gap-8 lg:grid lg:grid-cols-[4rem_1fr]">
+        <div className="mt-6 gap-8 lg:grid lg:grid-cols-[4rem_1fr]">
           <JumpRail
             label="Jump to year"
             items={years.map((y) => ({ id: `year-${y}`, label: String(y) }))}
@@ -75,7 +74,10 @@ export default async function TimelinePage() {
                     data-year={row.year}
                     className="scroll-mt-24 pb-1 pt-8 first:pt-0"
                   >
-                    <p className="font-display text-section text-muted" aria-label={`Year ${row.year}`}>
+                    <p
+                      className="font-display text-section text-ink"
+                      aria-label={`Year ${row.year}`}
+                    >
                       {row.year}
                     </p>
                   </li>

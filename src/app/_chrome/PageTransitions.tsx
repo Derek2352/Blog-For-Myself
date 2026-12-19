@@ -123,7 +123,7 @@ function onScreen(el: Element | null, below = 1): DOMRect | null {
  */
 function cargo(a: HTMLAnchorElement): { picture: HTMLElement | null; word: HTMLElement | null } {
   /* A tab's hover list is hidden for the transition (global.css), so nothing in it can be lifted. */
-  if (a.closest('.menu-panel')) return { picture: null, word: null };
+  if (a.closest('.menu-panel, .astra-menu')) return { picture: null, word: null };
   const picture = a.querySelector<HTMLElement>('[data-vt="picture"]');
   let word = a.querySelector<HTMLElement>('[data-vt="word"]');
   if (!word && !picture) {
@@ -141,7 +141,7 @@ function landing(kind: Kind): HTMLElement | null {
       ? main?.querySelector<HTMLElement>('[data-vt-target="picture"]')
       : main?.querySelector<HTMLElement>('h1');
   /* The home page's banner plays an entrance of its own, and a title flying into it would fight it. */
-  if (!el || el.closest('.hero-pane')) return null;
+  if (!el || el.closest('.hero-pane, .astra-hero')) return null;
   return onScreen(el, LAND_ABOVE) ? el : null;
 }
 

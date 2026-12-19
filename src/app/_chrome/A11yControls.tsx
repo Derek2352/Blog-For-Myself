@@ -64,7 +64,7 @@ export default function A11yControls() {
     <div className={styles.a11y} data-a11y ref={root}>
       <button
         type="button"
-        className="icon-btn tap-safe"
+        className="astra-action-btn tap-safe"
         aria-label="Accessibility options"
         aria-expanded={open}
         aria-controls="a11y-menu"
@@ -78,11 +78,11 @@ export default function A11yControls() {
       >
         <svg
           viewBox="0 0 24 24"
-          width="17"
-          height="17"
+          width="20"
+          height="20"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.9"
+          strokeWidth="1.85"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"

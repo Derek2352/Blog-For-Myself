@@ -110,6 +110,7 @@ await writeFile(path.join(OUT, 'rss.xml'), rss, 'utf8');
    simply not listed here, which is the same outcome by construction. */
 const urls = [
   '/',
+  '/work/',
   '/about/',
   '/colophon/',
   '/system/',

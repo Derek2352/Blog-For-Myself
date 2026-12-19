@@ -4,33 +4,35 @@
 @theme static {
   /* ---- primitives: OKLCH ramps ---- */
   --color-paper-0: #ffffff; /* oklch(100% 0 0) */
-  --color-paper-25: #fffcf5; /* oklch(99.1% 0.01 87.5) */
-  --color-paper-50: #f9f4ea; /* oklch(96.8% 0.014 84.6) */
-  --color-paper-100: #f0eadd; /* oklch(93.8% 0.018 83) */
-  --color-paper-150: #e8e0d2; /* oklch(90.9% 0.021 81.8) */
-  --color-paper-200: #d9d0c0; /* oklch(86% 0.024 80) */
-  --color-paper-300: #bfb2a1; /* oklch(77% 0.028 77) */
-  --color-paper-400: #a89b89; /* oklch(69.6% 0.03 76) */
-  --color-paper-500: #8b7e6e; /* oklch(60% 0.029 72) */
-  --color-paper-600: #6e6257; /* oklch(50.4% 0.023 65) */
-  --color-paper-700: #544a40; /* oklch(41.5% 0.021 65) */
-  --color-paper-800: #3e352a; /* oklch(33.5% 0.023 70) */
-  --color-paper-850: #382f24; /* oklch(31.2% 0.023 72) */
-  --color-paper-900: #2a241e; /* oklch(26.5% 0.014 67) */
-  --color-paper-925: #262119; /* oklch(25% 0.016 74) */
-  --color-paper-950: #1c1813; /* oklch(21.2% 0.011 68) */
-  --color-paper-975: #15110e; /* oklch(18.2% 0.009 66) */
-  --color-paper-1000: #0d0a08; /* oklch(14.8% 0.007 58) */
-  --color-wine-50: #fef3f3; /* oklch(97.2% 0.012 16) */
-  --color-wine-100: #fee3e4; /* oklch(93.8% 0.03 15) */
-  --color-wine-200: #fac7ca; /* oklch(87.5% 0.058 15) */
-  --color-wine-300: #f0a3a5; /* oklch(79% 0.092 17) */
-  --color-wine-400: #db7a85; /* oklch(69% 0.12 14) */
-  --color-wine-500: #ba4e63; /* oklch(57% 0.14 11) */
-  --color-wine-600: #8e2f45; /* oklch(45.1% 0.129 10) */
-  --color-wine-700: #722337; /* oklch(38.5% 0.112 9) */
-  --color-wine-800: #541b28; /* oklch(31.5% 0.085 9) */
-  --color-wine-900: #3a151c; /* oklch(25.5% 0.058 10) */
+  --color-paper-25: #fefefc; /* oklch(99.6% 0.002 95) */
+  --color-paper-50: #fcfbf7; /* oklch(98.8% 0.005 95.1) */
+  --color-paper-75: #f9f3e4; /* oklch(96.5% 0.021 88.7) */
+  --color-paper-100: #f7f3ea; /* oklch(96.5% 0.013 86.8) */
+  --color-paper-150: #dcdedc; /* oklch(89.8% 0.003 145.6) */
+  --color-paper-200: #bbc5d2; /* oklch(82% 0.021 254.9) */
+  --color-paper-300: #a4acb6; /* oklch(74.1% 0.017 253.9) */
+  --color-paper-400: #8290a1; /* oklch(64.8% 0.03 253.3) */
+  --color-paper-500: #697380; /* oklch(55.2% 0.024 255) */
+  --color-paper-550: #526175; /* oklch(48.8% 0.037 255.7) */
+  --color-paper-600: #4a5460; /* oklch(44.2% 0.024 253.1) */
+  --color-paper-700: #364252; /* oklch(37.5% 0.032 255.7) */
+  --color-paper-800: #1c2a3c; /* oklch(28.1% 0.038 255.1) */
+  --color-paper-850: #172433; /* oklch(25.6% 0.034 252.6) */
+  --color-paper-900: #172231; /* oklch(24.9% 0.033 256.3) */
+  --color-paper-925: #141e2b; /* oklch(23.2% 0.029 256) */
+  --color-paper-950: #111a26; /* oklch(21.5% 0.027 255.8) */
+  --color-paper-975: #0d141e; /* oklch(18.9% 0.023 257.3) */
+  --color-paper-1000: #050911; /* oklch(14% 0.018 258) */
+  --color-cobalt-50: #eef4fc; /* oklch(96.5% 0.013 255.5) */
+  --color-cobalt-100: #d6e6fc; /* oklch(92% 0.035 256) */
+  --color-cobalt-200: #b5d4ff; /* oklch(86.2% 0.069 256.6) */
+  --color-cobalt-300: #88b9ff; /* oklch(77.9% 0.114 257.3) */
+  --color-cobalt-400: #5a96f2; /* oklch(67.5% 0.15 258.5) */
+  --color-cobalt-500: #3777dc; /* oklch(58% 0.168 259.5) */
+  --color-cobalt-600: #205dc4; /* oklch(50.1% 0.173 260.4) */
+  --color-cobalt-700: #144694; /* oklch(41% 0.139 259.5) */
+  --color-cobalt-800: #163668; /* oklch(34% 0.095 259) */
+  --color-cobalt-900: #182b47; /* oklch(28.8% 0.057 258) */
   --color-amber-50: #fdf5e6; /* oklch(97.2% 0.022 85) */
   --color-amber-100: #fbe7c4; /* oklch(93.5% 0.05 82) */
   --color-amber-200: #f7cf92; /* oklch(87.5% 0.09 78) */
@@ -56,76 +58,77 @@
   /* ---- semantics: light (the default) ---- */
   --color-ground: var(--color-paper-50);
   --color-surface: var(--color-paper-25);
-  --color-sunken: var(--color-paper-100);
-  --color-ink: var(--color-paper-900);
+  --color-hero: var(--color-paper-75);
+  --color-sunken: var(--color-paper-75);
+  --color-ink: var(--color-paper-850);
   --color-muted: var(--color-paper-600);
   --color-faint: var(--color-paper-500);
   --color-line: var(--color-paper-150);
   --color-line-strong: var(--color-paper-300);
-  --color-accent: var(--color-wine-600);
-  --color-accent-hover: var(--color-wine-700);
+  --color-accent: var(--color-cobalt-600);
+  --color-accent-hover: var(--color-cobalt-700);
   --color-accent-ink: var(--color-paper-0);
-  --color-accent-soft: var(--color-wine-50);
+  --color-accent-soft: var(--color-cobalt-50);
   --color-signal: var(--color-amber-400);
   --color-signal-text: var(--color-amber-700);
   --color-signal-soft: var(--color-amber-50);
   --color-secondary: var(--color-sage-600);
   --color-secondary-soft: var(--color-sage-50);
-  --color-focus: var(--color-wine-600);
-  --color-shadow: var(--color-paper-900);
+  --color-focus: var(--color-cobalt-600);
+  --color-shadow: var(--color-paper-850);
   --color-film: var(--color-paper-925);
   --color-film-hole: var(--color-paper-50);
 
   /* ---- type ---- */
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, "Noto Serif TC", "Songti TC", serif;
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-display: "Newsreader Variable", "Newsreader", Georgia, "Noto Serif TC", "Songti TC", serif;
+  --font-sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", monospace;
-  --text-display: clamp(3.1rem, 1.6rem + 5.6vw, 7rem);
-  --text-display--line-height: 0.94;
-  --text-display--letter-spacing: -0.028em;
-  --text-title: clamp(2.6rem, 1.55rem + 3.9vw, 5rem);
-  --text-title--line-height: 0.98;
-  --text-title--letter-spacing: -0.022em;
-  --text-section: clamp(2rem, 1.35rem + 2.4vw, 3.4rem);
-  --text-section--line-height: 1.02;
-  --text-section--letter-spacing: -0.016em;
-  --text-quote: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
-  --text-quote--line-height: 1.25;
-  --text-quote--letter-spacing: -0.006em;
-  --text-turn: clamp(1.6rem, 1.1rem + 2vw, 2.85rem);
-  --text-turn--line-height: 1.08;
-  --text-turn--letter-spacing: -0.012em;
-  --text-heading: clamp(1.35rem, 1.18rem + 0.6vw, 1.75rem);
-  --text-heading--line-height: 1.12;
-  --text-heading--letter-spacing: -0.008em;
-  --text-subhead: 1.125rem;
-  --text-subhead--line-height: 1.4;
-  --text-subhead--letter-spacing: -0.005em;
-  --text-lede: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+  --text-display: clamp(2.85rem, 6.65vw, 6rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.055em;
+  --text-title: clamp(2.5rem, 5vw, 4.875rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.05em;
+  --text-section: clamp(2.1rem, 3.3vw, 3rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.047em;
+  --text-quote: clamp(1.45rem, 1.2rem + 0.9vw, 1.85rem);
+  --text-quote--line-height: 1.38;
+  --text-quote--letter-spacing: -0.02em;
+  --text-turn: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+  --text-turn--line-height: 1.12;
+  --text-turn--letter-spacing: -0.03em;
+  --text-heading: clamp(1.375rem, 2vw, 1.875rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.035em;
+  --text-subhead: 1.1875rem;
+  --text-subhead--line-height: 1.35;
+  --text-subhead--letter-spacing: -0.02em;
+  --text-lede: clamp(1.125rem, 1.48vw, 1.375rem);
   --text-lede--line-height: 1.55;
-  --text-lede--letter-spacing: -0.006em;
+  --text-lede--letter-spacing: -0.025em;
   --text-prose: 1.125rem;
-  --text-prose--line-height: 1.75;
-  --text-prose--letter-spacing: -0.003em;
+  --text-prose--line-height: 1.78;
+  --text-prose--letter-spacing: -0.004em;
   --text-body: 1rem;
   --text-body--line-height: 1.65;
   --text-body--letter-spacing: 0em;
-  --text-small: 0.9rem;
+  --text-small: 0.875rem;
   --text-small--line-height: 1.55;
   --text-small--letter-spacing: 0em;
-  --text-label: 0.72rem;
-  --text-label--line-height: 1.6;
-  --text-label--letter-spacing: 0.06em;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.55;
+  --text-label--letter-spacing: 0.05em;
   --text-micro: 0.625rem;
   --text-micro--line-height: 1.4;
   --text-micro--letter-spacing: 0.1em;
 
   /* ---- shape ---- */
   --radius-hair: 2px;
-  --radius-print: 0.375rem;
-  --radius-chip: 0.5rem;
-  --radius-card: 0.875rem;
-  --radius-pane: 1.25rem;
+  --radius-print: 1.0625rem;
+  --radius-chip: 0.625rem;
+  --radius-card: 1.125rem;
+  --radius-pane: 1.625rem;
   --radius-pill: 999px;
 
   /* ---- motion: curves ---- */
@@ -137,7 +140,7 @@
   --ease-carry-light: cubic-bezier(0.3, 0, 0.1, 1);
 
   /* ---- the gap between a landing page’s sections (`mt-section`) ---- */
-  --spacing-section: clamp(4rem, 2.5rem + 5vw, 7rem);
+  --spacing-section: clamp(2.75rem, 4.1vw, 3.875rem);
 }
 
 :root {
@@ -147,62 +150,63 @@
   --space-s: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
   --space-m: clamp(1.5rem, 1.4rem + 0.43vw, 1.75rem);
   --space-l: clamp(2rem, 1.85rem + 0.65vw, 2.5rem);
-  --space-xl: clamp(3rem, 2.75rem + 1.1vw, 3.75rem);
-  --space-2xl: clamp(4rem, 3.6rem + 1.75vw, 5.25rem);
-  --space-section: clamp(4rem, 2.5rem + 5vw, 7rem);
+  --space-xl: clamp(2.75rem, 2.5rem + 1.1vw, 3.875rem);
+  --space-2xl: clamp(3.5rem, 3.2rem + 1.75vw, 5.25rem);
+  --space-section: clamp(2.75rem, 4.1vw, 3.875rem);
   --measure-prose: 65ch;
-  --measure-lede: 60ch;
+  --measure-lede: 56ch;
   --measure-quote: 46ch;
-  --measure-tight: 48ch;
+  --measure-tight: 44ch;
   --measure-narrow: 28ch;
   --dur-tap: 120ms;
   --dur-quick: 200ms;
   --dur-brisk: 300ms;
   --dur-move: 400ms;
-  --dur-paper: 600ms;
+  --dur-paper: 500ms;
   --dur-settle: 900ms;
   --dur-draw: 1200ms;
   --shadow-k: 1;
-  --elev-sheet: 0 1px 1px 0px color-mix(in srgb, var(--color-shadow) min(100%, calc(4% * var(--shadow-k))), transparent), 0 2px 5px -2px color-mix(in srgb, var(--color-shadow) min(100%, calc(6% * var(--shadow-k))), transparent);
-  --elev-rest: 0 1px 2px 0px color-mix(in srgb, var(--color-shadow) min(100%, calc(8% * var(--shadow-k))), transparent), 0 14px 26px -20px color-mix(in srgb, var(--color-shadow) min(100%, calc(40% * var(--shadow-k))), transparent);
-  --elev-lift: 0 2px 4px -2px color-mix(in srgb, var(--color-shadow) min(100%, calc(8% * var(--shadow-k))), transparent), 0 22px 40px -22px color-mix(in srgb, var(--color-shadow) min(100%, calc(34% * var(--shadow-k))), transparent);
-  --elev-float: 0 2px 6px -3px color-mix(in srgb, var(--color-shadow) min(100%, calc(10% * var(--shadow-k))), transparent), 0 24px 48px -26px color-mix(in srgb, var(--color-shadow) min(100%, calc(32% * var(--shadow-k))), transparent);
-  --elev-overlay: 0 4px 10px -4px color-mix(in srgb, var(--color-shadow) min(100%, calc(12% * var(--shadow-k))), transparent), 0 40px 80px -32px color-mix(in srgb, var(--color-shadow) min(100%, calc(42% * var(--shadow-k))), transparent);
+  --elev-sheet: 0 1px 2px 0px color-mix(in srgb, var(--color-shadow) min(100%, calc(4% * var(--shadow-k))), transparent), 0 2px 6px -2px color-mix(in srgb, var(--color-shadow) min(100%, calc(6% * var(--shadow-k))), transparent);
+  --elev-rest: 0 1px 3px 0px color-mix(in srgb, var(--color-shadow) min(100%, calc(6% * var(--shadow-k))), transparent), 0 10px 24px -18px color-mix(in srgb, var(--color-shadow) min(100%, calc(22% * var(--shadow-k))), transparent);
+  --elev-lift: 0 2px 5px -2px color-mix(in srgb, var(--color-shadow) min(100%, calc(7% * var(--shadow-k))), transparent), 0 16px 34px -20px color-mix(in srgb, var(--color-shadow) min(100%, calc(24% * var(--shadow-k))), transparent);
+  --elev-float: 0 4px 12px -4px color-mix(in srgb, var(--color-shadow) min(100%, calc(8% * var(--shadow-k))), transparent), 0 18px 48px -12px color-mix(in srgb, var(--color-shadow) min(100%, calc(18% * var(--shadow-k))), transparent);
+  --elev-overlay: 0 6px 16px -4px color-mix(in srgb, var(--color-shadow) min(100%, calc(12% * var(--shadow-k))), transparent), 0 32px 72px -24px color-mix(in srgb, var(--color-shadow) min(100%, calc(34% * var(--shadow-k))), transparent);
   --edge-light: inset 0 1px 0 0 color-mix(in srgb, var(--color-paper-0) 40%, transparent);
-  --grain-a: 0.06;
+  --grain-a: 0;
   --grain-tile: 180px;
-  --wash-a: 0.1;
-  --wash-s: 38%;
-  --wash-l: 50%;
+  --wash-a: 0.035;
+  --wash-s: 30%;
+  --wash-l: 54%;
 }
 
 /* Candlelit: the same ramps, read from the bottom. */
 .dark {
   --color-ground: var(--color-paper-950);
-  --color-surface: var(--color-paper-925);
+  --color-surface: var(--color-paper-900);
+  --color-hero: var(--color-paper-800);
   --color-sunken: var(--color-paper-975);
   --color-ink: var(--color-paper-100);
-  --color-muted: var(--color-paper-400);
-  --color-faint: var(--color-paper-500);
-  --color-line: var(--color-paper-850);
-  --color-line-strong: var(--color-paper-700);
-  --color-accent: var(--color-wine-300);
-  --color-accent-hover: var(--color-wine-200);
+  --color-muted: var(--color-paper-200);
+  --color-faint: var(--color-paper-400);
+  --color-line: var(--color-paper-700);
+  --color-line-strong: var(--color-paper-550);
+  --color-accent: var(--color-cobalt-300);
+  --color-accent-hover: var(--color-cobalt-200);
   --color-accent-ink: var(--color-paper-950);
-  --color-accent-soft: var(--color-wine-900);
+  --color-accent-soft: var(--color-cobalt-900);
   --color-signal: var(--color-amber-400);
   --color-signal-text: var(--color-amber-400);
   --color-signal-soft: var(--color-amber-900);
   --color-secondary: var(--color-sage-300);
   --color-secondary-soft: var(--color-sage-900);
-  --color-focus: var(--color-wine-300);
+  --color-focus: var(--color-cobalt-300);
   --color-shadow: var(--color-void);
   --color-film: var(--color-paper-1000);
-  --color-film-hole: var(--color-paper-800);
+  --color-film-hole: var(--color-paper-700);
   --shadow-k: 2.2;
   --edge-light: inset 0 1px 0 0 color-mix(in srgb, var(--color-paper-0) 7%, transparent);
-  --grain-a: 0.05;
-  --wash-a: 0.14;
+  --grain-a: 0;
+  --wash-a: 0.06;
 }
 
 /* Paper does not take the screen palette (see PRINT in src/design/tokens.mjs). */
@@ -210,6 +214,7 @@
   :root, .dark {
     --color-ground: #ffffff; /* oklch(100% 0 0) */
     --color-surface: #ffffff; /* oklch(100% 0 0) */
+    --color-hero: #f5f5f5; /* oklch(97% 0 0) */
     --color-ink: #121212; /* oklch(18% 0 0) */
     --color-muted: #404040; /* oklch(37% 0 0) */
     --color-line: #dbdbdb; /* oklch(89% 0 0) */

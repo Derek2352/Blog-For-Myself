@@ -26,6 +26,7 @@ import { categoryBySlug } from '@/data/categories';
 import { humanRange } from '@/lib/format';
 import { orientation } from '@/lib/images';
 import { drawnKind } from '@/lib/cover-plate';
+import { editorialArtFor, resolveCoverImage } from '@/lib/editorial-art';
 
 export interface EntryCardProps {
   entry: Entry;
@@ -51,15 +52,10 @@ export default function EntryCard({
   const href = entryHref(entry);
   const category = categoryBySlug(entry.data.category);
   const range = humanRange(entry.data.date, entry.data.endDate);
-  // wide covers fill the card frame; tall/square ones sit matted on the surface
-  const coverFit = orientation(entry.data.cover) === 'wide' ? 'object-cover' : 'object-contain';
-  /* A cover this project drew rather than photographed — the plate, or an illustration. Both are
-     drawn in the same measured palette, so the dark theme sinks both into the ground with the same
-     filter (see the `[data-drawn]` rule in global.css) — unless it was rendered, when it carries
-     its own dark picture and the filter stays off (`drawnKind`). The card does not care which it
-     is; the entry page does, and asks separately. */
-  const drawn = drawnKind(entry.id);
-  const cover = entry.data.cover;
+  const editorial = editorialArtFor(entry.id);
+  const cover = resolveCoverImage(entry.id, entry.data.cover);
+  const coverFit = orientation(cover) === 'wide' ? 'object-cover' : 'object-contain';
+  const drawn = editorial ? undefined : drawnKind(entry.id);
 
   if (compact) {
     return (

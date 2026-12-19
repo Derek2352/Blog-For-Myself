@@ -55,7 +55,7 @@ export default function WelcomeNote() {
           and needs no announcing; the card is the part nobody finds by accident. Naming both made
           a first-time reader hold two cats apart before meeting either — a disambiguation where
           the rest of this note keeps to single clean clauses. */}
-      <p className="rail mt-5">ps · there's a cat in the bottom corner — tap it for a game</p>
+      <p className="rail mt-5">ps · there&apos;s a cat in the bottom corner: tap it for a game</p>
       <p className="sr-only">{site.tagline}</p>
     </dialog>
   );

@@ -1,0 +1,994 @@
+/* ------------------------------------------------------------------ *
+ * Editorial Harbour redesign styles (GPT Astra visual language),
+ * expressed strictly through tokens from src/design/tokens.mjs.
+ * ------------------------------------------------------------------ */
+
+@layer components {
+  /* ---- Header ---- */
+  .astra-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in srgb, var(--color-ground) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition:
+      transform var(--dur-brisk) var(--ease-snap),
+      border-color var(--dur-quick) ease,
+      box-shadow var(--dur-quick) ease;
+  }
+  .astra-header.header-scrolled {
+    border-bottom-color: color-mix(in srgb, var(--color-line) 75%, transparent);
+    box-shadow: var(--elev-sheet);
+  }
+  .astra-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    height: clamp(5rem, 6.8vw, 6.25rem);
+  }
+
+  .astra-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6875rem;
+    min-height: 2.75rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.8125rem;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--color-ink);
+    padding-top: 0.2rem;
+    transition: color var(--dur-quick) ease;
+  }
+  .astra-brand svg {
+    width: 2.25rem;
+    height: auto;
+    margin-top: -0.32rem;
+    flex: none;
+    transition: transform var(--dur-quick) var(--ease-snap);
+  }
+  .astra-brand:hover {
+    color: var(--color-accent);
+  }
+  .astra-brand:hover svg {
+    transform: rotate(-9deg);
+  }
+
+  .astra-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 2.8vw, 3rem);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .astra-nav > a,
+  .astra-nav .astra-dropdown > button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.625rem 0;
+    color: var(--color-ink);
+    transition: color var(--dur-quick) ease;
+  }
+  .astra-nav > a:hover,
+  .astra-nav .astra-dropdown > button:hover,
+  .astra-nav [data-active='true'] {
+    color: var(--color-accent);
+  }
+  .astra-nav > a[data-active='true']::after,
+  .astra-nav .astra-dropdown > button[data-active='true']::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+    right: 1px;
+    height: 2px;
+    background: currentColor;
+    border-radius: var(--radius-hair);
+  }
+
+  .astra-dropdown {
+    position: relative;
+  }
+  .astra-menu {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: -1.5rem;
+    width: 17.5rem;
+    font-size: 0.875rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--elev-float);
+    padding: 0.65rem;
+    z-index: 45;
+  }
+  html.page-vt .astra-menu {
+    display: none !important;
+  }
+  .astra-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-chip);
+    color: var(--color-ink);
+    transition:
+      background-color var(--dur-quick) ease,
+      color var(--dur-quick) ease;
+  }
+  .astra-menu a:hover,
+  .astra-menu a[data-active='true'] {
+    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+    color: var(--color-accent);
+  }
+  .astra-menu-all {
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-line);
+    border-radius: var(--radius-chip) var(--radius-chip) 0 0;
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.7rem;
+  }
+  .astra-menu-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .astra-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+  }
+  .astra-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    transition:
+      color var(--dur-quick) ease,
+      background-color var(--dur-quick) ease;
+  }
+  .astra-action-btn:hover {
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  }
+  .astra-divider {
+    width: 1px;
+    height: 1.5rem;
+    background: var(--color-line);
+  }
+  .astra-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+    padding: 0.52rem 1.05rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    transition:
+      color var(--dur-quick) ease,
+      border-color var(--dur-quick) ease,
+      background-color var(--dur-quick) ease;
+  }
+  .astra-cv:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+  .astra-mobile-only,
+  .astra-nav > .astra-mobile-only {
+    display: none;
+  }
+
+  /* ---- Instant Search Dialog ---- */
+  .astra-dialog {
+    width: min(92vw, 39rem);
+    padding: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--elev-overlay);
+    margin: 11vh auto auto;
+    overflow: hidden;
+  }
+  .astra-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-paper-1000) 45%, transparent);
+    backdrop-filter: blur(4px);
+  }
+  .astra-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.15rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-muted);
+  }
+  .astra-search-bar input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: var(--color-ink);
+    border: 0;
+    outline: none;
+    font: inherit;
+    font-size: 1rem;
+  }
+  .astra-search-results {
+    max-height: 52vh;
+    overflow: auto;
+    padding: 0.65rem;
+  }
+  .astra-search-results a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-chip);
+    transition:
+      background-color var(--dur-quick) ease,
+      color var(--dur-quick) ease;
+  }
+  .astra-search-results a small {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  .astra-search-results a strong {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+  .astra-search-results a .astra-search-summary {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .astra-search-results a:hover {
+    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  }
+  .astra-search-results a:hover strong {
+    color: var(--color-accent);
+  }
+  .astra-search-empty {
+    padding: 1.25rem 0.9rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+  .astra-search-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--color-line);
+    padding: 0.75rem 1.25rem;
+    background: color-mix(in srgb, var(--color-hero) 45%, var(--color-surface));
+  }
+  .astra-search-hint {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--color-muted);
+  }
+  .astra-search-foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+  .astra-search-foot a:hover {
+    text-decoration: underline;
+  }
+
+  /* ---- Home Hero Card ---- */
+  .astra-hero {
+    border-radius: var(--radius-pane);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    background: var(--color-hero);
+    display: flex;
+    align-items: center;
+    height: clamp(25.375rem, 34vw, 30.3125rem);
+    margin-top: 0.25rem;
+  }
+  .astra-harbour {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 91%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 46%);
+    mask-image: linear-gradient(90deg, transparent 20%, #000 46%);
+  }
+  html.dark .astra-harbour {
+    filter: brightness(0.72) saturate(0.86);
+    -webkit-mask-image: linear-gradient(90deg, transparent 28%, #000 58%);
+    mask-image: linear-gradient(90deg, transparent 28%, #000 58%);
+  }
+  .astra-intro {
+    padding-left: 5.35%;
+    padding-right: 2rem;
+    width: 100%;
+  }
+  .astra-clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .astra-clock svg {
+    color: var(--color-accent);
+    stroke-width: 2.25;
+  }
+  .astra-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    margin: 0 0.2rem;
+  }
+  .astra-hero-h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--text-display--letter-spacing);
+    margin: clamp(1.5rem, 2.2vw, 2.25rem) 0 1.125rem;
+    color: var(--color-ink);
+  }
+  .astra-hero-h1 em {
+    font-style: italic;
+    font-weight: 480;
+    color: var(--color-accent);
+    position: relative;
+    display: inline-block;
+  }
+  .astra-swoosh {
+    position: absolute;
+    left: 0;
+    bottom: 0.04em;
+    width: 100%;
+    height: 0.18em;
+    fill: currentColor;
+    transform: rotate(-1deg);
+    pointer-events: none;
+  }
+  .astra-hero-copy {
+    font-size: var(--text-lede);
+    line-height: var(--text-lede--line-height);
+    letter-spacing: var(--text-lede--letter-spacing);
+    width: 42%;
+    max-width: 28rem;
+    color: color-mix(in srgb, var(--color-ink) 88%, var(--color-muted));
+  }
+  .astra-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+    margin-top: 1.85rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .astra-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border-radius: var(--radius-pill);
+    padding: 0.92rem 1.45rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    transition:
+      background-color var(--dur-quick) ease,
+      transform var(--dur-quick) var(--ease-snap);
+  }
+  .astra-primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-accent-ink);
+    transform: translateY(-2px);
+  }
+  .astra-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    color: var(--color-ink);
+    transition: color var(--dur-quick) ease;
+  }
+  .astra-secondary-link svg {
+    transition: transform var(--dur-quick) var(--ease-snap);
+  }
+  .astra-secondary-link:hover {
+    color: var(--color-accent);
+  }
+  .astra-secondary-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* ---- Home Sections & Carousel ---- */
+  .astra-section {
+    margin-top: var(--spacing-section);
+  }
+  .astra-section-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+  }
+  .astra-section-title {
+    margin-right: auto;
+    position: relative;
+    padding-top: 0.35rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-section);
+    line-height: var(--text-section--line-height);
+    letter-spacing: var(--text-section--letter-spacing);
+    color: var(--color-ink);
+  }
+  .astra-rays {
+    position: absolute;
+    right: -1.95rem;
+    top: -0.3rem;
+    width: 1.8rem;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+  }
+  .astra-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-right: 0.75rem;
+    color: var(--color-ink);
+    transition: color var(--dur-quick) ease;
+  }
+  .astra-view-all:hover {
+    color: var(--color-accent);
+  }
+  .astra-carousel-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .astra-circle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+    transition:
+      border-color var(--dur-quick) ease,
+      color var(--dur-quick) ease,
+      background-color var(--dur-quick) ease;
+  }
+  .astra-circle-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  /* ---- Card Grid & AstraCard ---- */
+  .astra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem clamp(1.125rem, 1.8vw, 1.625rem);
+  }
+  .astra-card {
+    display: block;
+    min-width: 0;
+  }
+  .astra-picture {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-print);
+    aspect-ratio: 1.68;
+    background: var(--color-sunken);
+    margin-bottom: 1.1rem;
+  }
+  .astra-picture img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-paper) var(--ease-settle);
+  }
+  .astra-card:hover .astra-picture img {
+    transform: scale(1.045);
+  }
+  .astra-badge {
+    position: absolute;
+    top: 0.95rem;
+    left: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: color-mix(in srgb, var(--color-paper-25) 95%, transparent);
+    color: var(--color-paper-850);
+    border-radius: var(--radius-pill);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: var(--elev-sheet);
+  }
+  .astra-card-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .astra-card-role {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .astra-card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+    letter-spacing: var(--text-heading--letter-spacing);
+    color: var(--color-ink);
+    transition: color var(--dur-quick) ease;
+  }
+  .astra-card:hover .astra-card-title {
+    color: var(--color-accent);
+  }
+  .astra-card-arrow {
+    flex: none;
+    margin-top: 0.15rem;
+    transition: transform var(--dur-quick) var(--ease-snap);
+  }
+  .astra-card:hover .astra-card-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .astra-carousel {
+    animation: astra-appear var(--dur-brisk) ease-out;
+  }
+  @keyframes astra-appear {
+    from {
+      opacity: 0.45;
+      transform: translateY(4px);
+    }
+  }
+
+  /* ---- Lately Editorial Rows ---- */
+  .astra-rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .astra-row {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    border-top: 1px solid var(--color-line);
+    padding: 1.45rem 0;
+    color: var(--color-ink);
+    transition: color var(--dur-quick) ease;
+  }
+  .astra-row:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .astra-row:hover {
+    color: var(--color-accent);
+  }
+  .astra-row-date {
+    width: 6.75rem;
+    flex-shrink: 0;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+  .astra-row-title {
+    font-weight: 550;
+    font-size: var(--text-subhead);
+    letter-spacing: var(--text-subhead--letter-spacing);
+  }
+  .astra-row-cat {
+    margin-left: auto;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+    text-align: right;
+  }
+  .astra-row-arrow {
+    flex: none;
+    margin-left: 0.5rem;
+    transition: transform var(--dur-quick) var(--ease-snap);
+  }
+  .astra-row:hover .astra-row-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /* ---- Inner Pages & Filter Chips ---- */
+  .astra-inner {
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+    min-height: 62vh;
+  }
+  .astra-page-h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    letter-spacing: var(--text-title--letter-spacing);
+    color: var(--color-ink);
+  }
+  .astra-page-lede {
+    font-size: var(--text-lede);
+    line-height: 1.6;
+    color: var(--color-muted);
+    margin: 1.1rem 0 0;
+    max-width: 48rem;
+  }
+  .astra-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 1.6rem 0 2.25rem;
+  }
+  .astra-chips-compact {
+    margin: 1rem 0 1.15rem;
+  }
+  .astra-chips > a,
+  .astra-chips > span {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-line);
+    padding: 0.42rem 0.78rem;
+    font-size: 0.84rem;
+    color: var(--color-ink);
+    transition:
+      border-color var(--dur-quick) ease,
+      background-color var(--dur-quick) ease,
+      color var(--dur-quick) ease;
+  }
+  .astra-chips > a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .astra-chips > [data-active='true'] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ground);
+  }
+  .astra-chips > [data-active='true']:hover {
+    color: var(--color-ground);
+  }
+
+  /* ---- Article / About / Entry Details ---- */
+  .astra-article {
+    max-width: 50rem;
+    margin-inline: auto;
+  }
+  .astra-article-sub {
+    margin-top: 0.65rem;
+    font-size: 1rem;
+    color: var(--color-muted);
+  }
+  .astra-entry-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .astra-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-accent);
+    transition: opacity var(--dur-quick) ease;
+  }
+  .astra-back-link:hover {
+    opacity: 0.8;
+  }
+  .astra-entry-meta {
+    margin-top: 0.85rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+  .astra-figure {
+    margin: 2.25rem 0;
+  }
+  .astra-scene {
+    width: 100%;
+    border-radius: var(--radius-card);
+    display: block;
+  }
+  .astra-figcaption {
+    text-align: center;
+    margin-top: 0.65rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+    font-style: italic;
+  }
+
+  /* ---- Footer ---- */
+  .astra-footer {
+    margin-top: clamp(3.5rem, 6vw, 5.25rem);
+  }
+  .astra-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    border-top: 1px solid var(--color-line);
+    padding: 2rem 0 3rem;
+    font-size: var(--text-small);
+  }
+  .astra-footer-copy {
+    margin-right: auto;
+    color: var(--color-muted);
+  }
+  .astra-footer .astra-footer-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1.45rem;
+  }
+  .astra-footer .astra-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--color-ink);
+    background: none;
+    transition: color var(--dur-quick) ease;
+  }
+  .astra-footer .astra-footer-links a:hover {
+    color: var(--color-accent);
+  }
+  @media (pointer: coarse) {
+    .astra-footer .astra-footer-links a {
+      min-height: 2.25rem;
+      min-width: 1.75rem;
+      padding-block: 0.35rem;
+    }
+    .astra-chips > a,
+    .astra-view-all,
+    .astra-back-link {
+      min-height: 2.5rem;
+    }
+  }
+
+  /* ---- Responsive Breakpoints (matching GPT Astra proportions) ---- */
+  @media (max-width: 1050px) {
+    .astra-hero {
+      height: 23.75rem;
+    }
+    .astra-intro {
+      padding-left: 4%;
+    }
+    .astra-hero-copy {
+      width: 44%;
+    }
+    .astra-brand {
+      font-size: 1.5625rem;
+    }
+    .astra-nav {
+      gap: 1.35rem;
+    }
+    .astra-actions {
+      gap: 0.85rem;
+    }
+    .astra-hero-buttons {
+      gap: 1.3rem;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .astra-nav,
+    .astra-actions .astra-divider,
+    .astra-actions .astra-cv {
+      display: none;
+    }
+    .astra-mobile-only {
+      display: inline-flex;
+    }
+    .astra-nav.open {
+      display: block;
+      position: absolute;
+      top: calc(100% - 0.35rem);
+      left: auto;
+      right: 0;
+      transform: none;
+      width: min(92vw, 20rem);
+      max-height: 78vh;
+      overflow: auto;
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-card);
+      box-shadow: var(--elev-float);
+      padding: 0.75rem;
+      z-index: 45;
+    }
+    .astra-nav.open > a,
+    .astra-nav.open .astra-dropdown > button {
+      width: 100%;
+      padding: 0.75rem;
+      justify-content: space-between;
+    }
+    .astra-nav.open > a[data-active='true']::after,
+    .astra-nav.open .astra-dropdown > button[data-active='true']::after {
+      display: none;
+    }
+    .astra-nav.open .astra-menu {
+      position: static;
+      width: auto;
+      border: 0;
+      box-shadow: none;
+      padding: 0 0 0.35rem 0.5rem;
+      background: transparent;
+    }
+    .astra-nav.open .astra-mobile-only {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .astra-header-row {
+      height: 4.875rem;
+    }
+    .astra-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .astra-carousel .astra-card:nth-child(3) {
+      display: none;
+    }
+    .astra-hero {
+      height: 21.5rem;
+    }
+    .astra-clock {
+      font-size: 0.75rem;
+    }
+    .astra-hero-buttons {
+      margin-top: 1.35rem;
+      gap: 1rem;
+    }
+    .astra-primary {
+      padding: 0.8rem 1.15rem;
+    }
+    .astra-row-cat {
+      display: none;
+    }
+    .astra-row-arrow {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .astra-header-row {
+      height: 4.5rem;
+    }
+    .astra-brand {
+      gap: 0.5rem;
+      font-size: 1.5rem;
+    }
+    .astra-brand svg {
+      width: 1.95rem;
+    }
+    .astra-actions {
+      gap: 0.65rem;
+    }
+    .astra-hero {
+      height: auto;
+      display: block;
+      border-radius: var(--radius-card);
+      padding-bottom: clamp(14rem, 56vw, 22rem);
+    }
+    .astra-harbour {
+      width: 100%;
+      height: clamp(14.5rem, 60vw, 23rem);
+      bottom: 0;
+      top: auto;
+      object-fit: cover;
+      object-position: right bottom;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%) !important;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 28%) !important;
+    }
+    .astra-intro {
+      padding: 2rem 6% 0;
+    }
+    .astra-hero-h1 {
+      margin: 1.35rem 0 0.85rem;
+    }
+    .astra-hero-copy {
+      width: 100%;
+      max-width: 24rem;
+    }
+    .astra-grid {
+      grid-template-columns: 1fr;
+    }
+    .astra-carousel .astra-card:nth-child(2) {
+      display: none;
+    }
+    #selected {
+      position: relative;
+      padding-bottom: 2.75rem;
+    }
+    #selected .astra-view-all {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      margin-right: 0;
+      color: var(--color-accent);
+    }
+    .astra-rays {
+      width: 1.25rem;
+      right: -1.35rem;
+      top: 0;
+    }
+    .astra-circle-btn {
+      width: 2.15rem;
+      height: 2.15rem;
+    }
+    .astra-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem 0.75rem;
+      padding: 1.15rem 0;
+    }
+    .astra-row-date {
+      grid-column: 1 / -1;
+      width: auto;
+    }
+    .astra-row-title {
+      grid-column: 1;
+      font-size: 1.0625rem;
+    }
+    .astra-row-arrow {
+      grid-column: 2;
+      margin-left: 0;
+    }
+    .astra-footer-copy {
+      width: 100%;
+    }
+  }
+}

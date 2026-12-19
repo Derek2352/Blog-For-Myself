@@ -7,6 +7,7 @@
 @import "./cat-card.css";
 @import "./gallery.css";
 @import "./welcome.css";
+@import "./astra.css";
 
 /* Dark mode is class-driven (persisted toggle), not media-only. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -147,14 +148,12 @@
 }
 
 @layer components {
-  /* page gutter */
+  /* page gutter: aligned to the 1280px editorial harbour grid */
   .wrap {
     margin-inline: auto;
-    width: 100%;
-    max-width: 72rem;
-    padding-inline: 1rem;
+    width: min(91%, 80rem);
   }
-  @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+  @media (min-width: 700px) { .wrap { width: min(89.5%, 80rem); } }
 
   /* touch comfort: compact icon buttons keep their small look but expand to a
      44px hit area on coarse (touch) pointers — WCAG 2.5.5 Target Size (Enhanced) */
@@ -631,10 +630,10 @@
     isolation: isolate;
     display: block;
     padding: 1.25rem 1rem 1.4rem;
-    margin-inline: -1rem;
+    margin-inline: 0;
     border-radius: var(--radius-card);
   }
-  @media (min-width: 640px) { .pager { padding-inline: 1.5rem; margin-inline: -1.5rem; } }
+  @media (min-width: 640px) { .pager { padding-inline: 1.25rem; } }
   .pager::before { opacity: 0; transition: opacity var(--dur-move) ease; }
   .pager:hover::before,
   .pager:focus-visible::before { opacity: 1; }
@@ -885,13 +884,6 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
-    background: color-mix(in srgb, var(--color-ground) 82%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
-  body > header.header-scrolled {
-    box-shadow: 0 1px 8px -2px color-mix(in srgb, var(--color-shadow) calc(9% * var(--shadow-k)), transparent);
   }
   body > header.header-tucked {
     transform: translateY(-100%);
@@ -1371,8 +1363,8 @@
      the text around it, hung off a short rule in the secondary green — a voice, not a footnote. */
   .prose-reflection blockquote {
     margin-block: 2em;
-    border-left: 2px solid var(--color-secondary);
-    padding-left: 1.25em;
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.35em;
     font-family: var(--font-display);
     font-style: italic;
     font-size: var(--text-quote);
@@ -2058,8 +2050,8 @@ summary:active,
   .entry-note {
     margin: 0;
     max-width: var(--measure-quote);
-    border-inline-start: 2px solid var(--color-secondary);
-    padding-inline-start: 1.25rem;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 1.35rem;
   }
   .entry-note p {
     margin: 0;

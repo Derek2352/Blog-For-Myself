@@ -1,10 +1,8 @@
 'use client';
 
 /**
- * "/" jumps to search from anywhere — unless you are typing somewhere.
- *
- * Mounted once in the layout rather than re-bound per navigation, and it uses the router instead
- * of `window.location.href` so the jump is a client-side navigation like every other link.
+ * "/" opens the instant header search modal from anywhere (unless typing or shortcuts are disabled).
+ * Falls back to /search/ if no modal listener handles the event.
  */
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -15,7 +13,6 @@ export default function SearchShortcut() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-      // respect the a11y "Disable keyboard shortcuts" toggle (WCAG 2.1.4)
       if (shortcutsDisabled()) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -26,7 +23,9 @@ export default function SearchShortcut() {
         return;
       }
       e.preventDefault();
-      router.push('/search/');
+      const event = new CustomEvent('astra-open-search', { cancelable: true });
+      const unhandled = window.dispatchEvent(event);
+      if (unhandled) router.push('/search/');
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);

@@ -14,11 +14,13 @@ import { entryHref } from '@/lib/content-core';
 import { categoryBySlug } from '@/data/categories';
 import { monthKey } from '@/lib/format';
 import { drawnKind } from '@/lib/cover-plate';
+import { editorialArtFor, resolveCoverImage } from '@/lib/editorial-art';
 
 export default function TimelineItem({ entry, code }: { entry: Entry; code: string }) {
   const category = categoryBySlug(entry.data.category);
   const href = entryHref(entry);
-  const cover = entry.data.cover;
+  const cover = resolveCoverImage(entry.id, entry.data.cover);
+  const drawn = editorialArtFor(entry.id) ? undefined : drawnKind(entry.id);
   return (
     <li
       className="timeline-item group"
@@ -33,7 +35,11 @@ export default function TimelineItem({ entry, code }: { entry: Entry; code: stri
       </div>
       <div className="min-w-0">
         <h3 className="font-display text-heading">
-          <Link href={href} prefetch={false} className="transition-colors hover:text-accent group-hover:text-accent">
+          <Link
+            href={href}
+            prefetch={false}
+            className="inline-block py-0.5 [@media(pointer:coarse)]:py-1.5 transition-colors hover:text-accent group-hover:text-accent"
+          >
             {entry.data.title}
           </Link>
         </h3>
@@ -44,7 +50,7 @@ export default function TimelineItem({ entry, code }: { entry: Entry; code: stri
         </p>
         <p className="mt-2 max-w-prose text-small text-muted">{entry.data.summary}</p>
       </div>
-      <Link href={href} prefetch={false} className="timeline-thumb frame" aria-hidden="true" tabIndex={-1} data-drawn={drawnKind(entry.id)}>
+      <Link href={href} prefetch={false} className="timeline-thumb frame" aria-hidden="true" tabIndex={-1} data-drawn={drawn}>
         <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" />
       </Link>
     </li>
